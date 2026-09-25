@@ -1,0 +1,233 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #cfd9df, #e2ebf0);
+    margin: 0;
+    padding: 0;
+}
+
+/* CONTAINER PRINCIPAL */
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #f5f5f5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px;
+}
+header {
+    text-align: center;
+}
+
+.logo {
+    width: 20px;
+    display: block;
+    margin: 0 auto 10px;
+
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #336e47, #336e47);
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background: #f5f5f5; 
+  
+}
+
+
+.menu-btn {
+    background: #75b396;
+    border: none;
+    padding: 08px 10px;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    background: #75b396;
+}
+
+/* CONTEÚDO */
+.content {
+    padding: 20px;
+}
+
+/* TÍTULOS */
+h2 {
+    color: #2c3e50;
+    border-bottom: 1px solid #75b396;
+    padding-bottom: 2px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+}
+
+input {
+    width: 100%;
+    padding: 7px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BOTÃO PRINCIPAL */
+button {
+    background: #75b396;
+    border: none;
+    padding: 7px 7px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #75b396;
+}
+
+/* SEÇÕES */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size:12px;
+    color: #555;
+}
+
+body {
+    background: linear-gradient(to right, #cfd9df, #e2ebf0);
+}
+
+#login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CARD */
+#login {
+    flex-direction: column;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#login h2 {
+    margin-bottom: 20px;
+}
+
+#login input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#login button {
+    width: 100%;
+    padding: 10px;
+    background: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#login button:hover {
+    background: #256f46;
+}
+
+.login-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%; /* opcional - fica estilo app */
+    margin: 0 auto 35px;
+}
+
+/* ÁREA DO FORM */
+#cadastro {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+
+
+/* CAMPOS */
+#cadastro input {
+    width: 100%;
+    padding: 14px;          /* deixa maior */
+    margin-bottom: 15px;    /* espaço entre campos */
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* BOTÃO */
+#cadastro button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.btn-salvar {
+    display: block;
+    margin: 20px auto;
+}
+
+/*
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+}*/
+.radio-group {
+    display: flex;
+    gap: 30px;
+    margin: 15px 0;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
