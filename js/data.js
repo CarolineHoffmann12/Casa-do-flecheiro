@@ -94,6 +94,74 @@
             return lerDados(CHAVES.frequencias);
         },
 
+listarFrequenciasPorMembro(membroId) {
+    const frequencias = lerDados(CHAVES.frequencias);
+
+    return frequencias.filter(
+        frequencia => frequencia.membro_id === membroId
+    );
+},
+
+listarFrequenciasPorEncontro(encontroId) {
+    const frequencias = lerDados(CHAVES.frequencias);
+
+    return frequencias.filter(
+        frequencia => frequencia.encontro_id === encontroId
+    );
+},
+
+salvarChamada(encontroId, presentesIds) {
+    const encontros = lerDados(CHAVES.encontros);
+    const membros = lerDados(CHAVES.membros);
+    const frequencias = lerDados(CHAVES.frequencias);
+    if (!Array.isArray(presentesIds)) {
+    throw new Error("A lista de presentes deve ser válida.");
+}
+
+const idsValidos = new Set(membros.map(membro => membro.id));
+
+const idsInvalidos = presentesIds.filter(
+    id => !idsValidos.has(id)
+);
+
+if (idsInvalidos.length > 0) {
+    throw new Error("Existem membros inválidos na chamada.");
+}
+
+if (new Set(presentesIds).size !== presentesIds.length) {
+    throw new Error("Existem membros duplicados na chamada.");
+}
+
+    const encontroExiste = encontros.some(
+        encontro => encontro.id === encontroId
+    );
+
+    if (!encontroExiste) {
+        throw new Error("Encontro não encontrado.");
+    }
+
+    // Remove registros anteriores desse encontro.
+    // Isso evita duplicidade caso a chamada seja corrigida.
+    const outrasFrequencias = frequencias.filter(
+        frequencia => frequencia.encontro_id !== encontroId
+    );
+
+    // Cria um registro para cada membro.
+    const novaChamada = membros.map(membro => ({
+        id: gerarId(),
+        membro_id: membro.id,
+        encontro_id: encontroId,
+        presente: presentesIds.includes(membro.id)
+    }));
+
+    salvarDados(
+        CHAVES.frequencias,
+        [...outrasFrequencias, ...novaChamada]
+    );
+
+    return novaChamada;
+},
+
         listarLancamentos() {
             return lerDados(CHAVES.financeiro);
         },
