@@ -40,6 +40,9 @@
 <button onclick="mostrar('cadastro')">Cadastrar</button>
 <button onclick="mostrar('listar'); listar()">Listar</button>
 <button onclick="mostrar('buscar')">Buscar</button>
+<button onclick="mostrar('frequencia'); carregarListaFrequencia()">
+    Frequência
+</button>
 </div>
 
 <div class="content">
@@ -70,10 +73,6 @@
 
 <!-- CAMPO QUE VAI APARECER -->
 <div id="campoBatismo" style="display:none;">
-    <input type="date" id="batismo" placeholder="Data de Batismo">
-</div>
-
-<div id="campoBatismo" style="display:none;">
     <label>Data de Batismo</label>
     <input type="date" id="batismo">
 </div>
@@ -88,12 +87,35 @@
 </div>
 
 <div id="buscar" class="section">
-<h2>Buscar</h2>
-<input type="text" id="busca">
-<button onclick="buscar()">Buscar</button>
-<div id="resultado"></div>
-</div>
+    <h2>Buscar</h2>
+    <input type="text" id="busca">
+    <button onclick="buscar()">Buscar</button>
+    <div id="resultado"></div>
+ </div>
 
+ <!-- FREQUENCIA -->
+<div id="frequencia" class="section">
+    <h2>Chamada de Frequência</h2>
+
+    <label>Data do encontro</label>
+    <input type="date" id="dataEncontro">
+
+    <label>Descrição do encontro</label>
+    <input
+        type="text"
+        id="descricaoEncontro"
+        placeholder="Ex.: Trabalho de sábado"
+    >
+    <h3>Lista de membros</h3>
+    <div id="listaFrequencia"></div>
+
+    <button onclick="confirmarChamada()">
+        Confirmar chamada
+    </button>
+    <p id="msgFrequencia"></p>
+</div>
+   
+</div>
 </div>
 
 </div>

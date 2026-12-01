@@ -3,7 +3,7 @@
 
 (function () {
     const CHAVES = {
-        membros: "casa_flecheiro_v2_membros",
+        membros: "membros",
         encontros: "casa_flecheiro_v2_encontros",
         frequencias: "casa_flecheiro_v2_frequencias",
         financeiro: "casa_flecheiro_v2_financeiro"
