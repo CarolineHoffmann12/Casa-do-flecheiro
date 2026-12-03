@@ -150,3 +150,80 @@ Caroline Hoffmann Ferreira
 
 Estudante de Análise e Desenvolvimento de Sistemas,
 com foco em Quality Assurance e Testes de Software.
+
+---
+
+## Validação do módulo financeiro
+
+### Histórico de valores das mensalidades
+
+Foi realizada uma rodada de testes para validar
+a integridade, a consistência e a segurança da tabela
+historico_valores_mensalidades.
+
+A execução contemplou testes funcionais, testes
+de segurança e verificação dos dados residuais.
+
+| Categoria | Executados | Aprovados | Reprovados |
+|---|---:|---:|---:|
+| Testes funcionais | 12 | 12 | 0 |
+| Testes de segurança | 7 | 7 | 0 |
+| Verificação de dados residuais | 1 | 1 | 0 |
+| Total | 20 | 20 | 0 |
+
+**Taxa de aprovação: 100%.**
+
+### Documentação do módulo financeiro
+
+- [Casos de teste](test-cases/casos-teste-historico-valores-mensalidades.md)
+- [Relatório de execução](test-execution/relatorio-execucao-historico-valores-mensalidades.md)
+- [Evidências de execução](evidence/mensalidades/evidencias-execucao.md)
+- [Estrutura SQL das mensalidades](../supabase/historico_valores_mensalidades.sql)
+- [Estrutura SQL de auditoria](../supabase/historico_acoes.sql)
+
+---
+
+## Indicadores acumulados de qualidade
+
+| Rodada de testes | Executados | Aprovados | Reprovados |
+|---|---:|---:|---:|
+| Restauração do banco de dados | 46 | 46 | 0 |
+| Histórico de valores das mensalidades | 20 | 20 | 0 |
+| Total acumulado | 66 | 66 | 0 |
+
+**Taxa de aprovação acumulada: 100%.**
+
+Os indicadores representam as rodadas de testes
+documentadas até 03/12/2026, não correspondendo
+à cobertura integral do sistema.
+
+## Competências adicionais demonstradas
+
+- Testes funcionais de banco de dados.
+- Testes positivos e negativos.
+- Validação de restrições CHECK.
+- Validação de chaves estrangeiras.
+- Validação de índices únicos parciais.
+- Testes de integridade de dados financeiros.
+- Testes de controle de acesso.
+- Validação de Row Level Security (RLS).
+- Simulação de usuários e permissões.
+- Análise de códigos de erro SQLSTATE.
+- Isolamento de testes por transações.
+- Rastreabilidade entre casos de teste e evidências.
+- Versionamento de estruturas SQL.
+- Elaboração de relatórios de qualidade.
+
+## Próximas etapas de qualidade
+
+- Validar a tabela de histórico de ações.
+- Testar as funções administrativas financeiras.
+- Validar as regras de reajuste das mensalidades.
+- Testar a geração automática de mensalidades.
+- Validar pagamentos integrais e parciais.
+- Testar a distribuição dos pagamentos.
+- Validar a auditoria automática.
+- Executar testes de concorrência e atomicidade.
+- Executar testes de integração com o Supabase.
+- Executar testes de interface.
+- Executar testes de regressão.
