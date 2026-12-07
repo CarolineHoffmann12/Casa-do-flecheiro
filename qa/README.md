@@ -227,3 +227,117 @@ documentadas até 03/12/2026, não correspondendo
 - Executar testes de integração com o Supabase.
 - Executar testes de interface.
 - Executar testes de regressão.
+
+
+---
+
+## Validação do Histórico de Ações — Auditoria
+
+### Identificação
+
+- Data de execução: 07/12/2026
+- Tabela avaliada: public.historico_acoes
+- Ambiente: Supabase / PostgreSQL
+- Tipo de execução: Manual
+- Status: Concluído
+
+### Objetivo
+
+Validar a estrutura, as restrições de integridade e os
+controles de acesso da tabela responsável pelo armazenamento
+dos registros de auditoria do sistema.
+
+### Escopo validado
+
+- Registro de ações de criação e atualização.
+- Registro de cancelamentos com justificativa.
+- Registro de inativação e reativação.
+- Validação dos tipos de ação permitidos.
+- Validação de justificativas nulas, vazias ou contendo espaços.
+- Validação da identificação textual da tabela afetada.
+- Integridade referencial dos administradores.
+- Controle de acesso por Row Level Security (RLS).
+- Bloqueio de inserções, atualizações e exclusões diretas.
+- Bloqueio de consultas por usuários anônimos.
+- Verificação de dados residuais.
+
+### Resultados
+
+| Categoria | Executados | Aprovados | Reprovados |
+|---|---:|---:|---:|
+| Testes funcionais | 12 | 12 | 0 |
+| Testes de segurança | 7 | 7 | 0 |
+| Verificação de dados residuais | 1 | 1 | 0 |
+| Total | 20 | 20 | 0 |
+
+Taxa de aprovação dos cenários executados: 100%.
+
+### Documentação
+
+- [Casos de teste — Histórico de ações](test-cases/casos-teste-historico-acoes.md)
+- [Relatório de execução — Histórico de ações](test-execution/relatorio-execucao-historico-acoes.md)
+- [Evidências de execução — Auditoria](evidence/auditoria/evidencias-execucao.md)
+- [Estrutura SQL — Histórico de ações](../supabase/historico_acoes.sql)
+
+### Competências aplicadas
+
+- Planejamento e execução de testes manuais.
+- Elaboração de casos de teste.
+- Testes positivos e negativos.
+- Testes de banco de dados.
+- Validação de restrições CHECK.
+- Validação de integridade referencial.
+- Testes de segurança e controle de acesso.
+- Validação de políticas RLS.
+- Manipulação e validação de dados JSONB.
+- Análise de códigos de erro SQLSTATE.
+- Controle de transações.
+- Documentação de evidências.
+- Rastreabilidade de testes.
+- Identificação de riscos e limitações.
+
+### Limitações e pendências
+
+- Autenticação simulada diretamente pelo SQL Editor.
+- Geração automática dos registros de auditoria ainda pendente.
+- Testes de integração com a aplicação ainda pendentes.
+- Necessidade de aprimoramento das validações de caracteres
+  de espaçamento.
+- Validação futura da identificação do administrador responsável
+  pelas operações.
+- Validação futura da atomicidade entre operações administrativas
+  e registros de auditoria.
+
+---
+
+## Indicadores acumulados de QA — 07/12/2026
+
+| Módulo ou etapa | Executados | Aprovados | Reprovados |
+|---|---:|---:|---:|
+| Restauração do banco de dados | 46 | 46 | 0 |
+| Histórico de valores das mensalidades | 20 | 20 | 0 |
+| Histórico de ações | 20 | 20 | 0 |
+| Total acumulado | 86 | 86 | 0 |
+
+- Taxa de aprovação acumulada: 100%.
+- Casos de teste executados: 86.
+- Casos de teste aprovados: 86.
+- Casos de teste reprovados: 0.
+
+Os indicadores representam os cenários efetivamente executados
+até a data informada, não a cobertura integral do sistema.
+
+## Próximas etapas de QA
+
+- Validação da estrutura das tabelas financeiras restantes.
+- Testes das regras de negócio das mensalidades.
+- Testes de pagamentos integrais e parciais.
+- Testes de distribuição de pagamentos.
+- Testes de créditos financeiros.
+- Testes de cancelamentos e correções financeiras.
+- Testes de geração automática de auditoria.
+- Testes de atomicidade e concorrência.
+- Testes de integração entre frontend e backend.
+- Testes de regressão.
+- Testes de usabilidade e responsividade.
+- Testes end-to-end.
