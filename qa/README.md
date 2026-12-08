@@ -341,3 +341,66 @@ até a data informada, não a cobertura integral do sistema.
 - Testes de regressão.
 - Testes de usabilidade e responsividade.
 - Testes end-to-end.
+
+## Validação das configurações do controle financeiro
+
+### Identificação
+
+- Data: 08/12/2026
+- Etapa: 141.2
+- Ambiente: Supabase — Casa-do-Flecheiro1
+- Status: Concluído
+
+### Escopo da validação
+
+- Inclusão do campo data_inicio_financeiro.
+- Validação de datas válidas e valores nulos.
+- Bloqueio de datas infinitas positivas e negativas.
+- Independência entre as datas de controle.
+- Bloqueio de alterações diretas por usuários autenticados.
+- Verificação de dados residuais.
+
+### Resultados
+
+| Indicador | Quantidade |
+|---|---:|
+| Testes executados | 7 |
+| Testes aprovados | 7 |
+| Testes reprovados | 0 |
+| Defeitos identificados | 0 |
+| Taxa de aprovação | 100% |
+
+### Documentação relacionada
+
+- [Casos de teste](test-cases/casos-teste-configuracoes-financeiro.md)
+- [Relatório de execução](test-execution/relatorio-execucao-configuracoes-financeiro.md)
+- [Evidências de execução](evidence/configuracoes-financeiro/evidencias-execucao.md)
+- [Código SQL](../supabase/configuracoes_financeiro.sql)
+
+### Indicadores acumulados de qualidade
+
+| Rodada de testes | Executados | Aprovados | Reprovados |
+|---|---:|---:|---:|
+| Restauração do banco de dados | 46 | 46 | 0 |
+| Histórico de valores das mensalidades | 20 | 20 | 0 |
+| Histórico de ações | 20 | 20 | 0 |
+| Configurações do controle financeiro | 7 | 7 | 0 |
+| Total | 93 | 93 | 0 |
+
+### Considerações técnicas
+
+A estrutura de configurações foi validada nos cenários
+executados, permitindo a definição independente da data
+de início do controle financeiro.
+
+A data oficial permanece indefinida.
+
+A autenticação foi simulada no SQL Editor e o CT-CFG-001
+foi aprovado mediante confirmação, sem evidência visual.
+
+As funções protegidas, as regras de negócio financeiras
+e a integração com a aplicação serão implementadas e
+validadas nas próximas etapas.
+
+Os indicadores acumulados representam os cenários
+executados, não a cobertura integral do sistema.
