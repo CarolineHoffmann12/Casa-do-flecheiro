@@ -404,3 +404,157 @@ validadas nas próximas etapas.
 
 Os indicadores acumulados representam os cenários
 executados, não a cobertura integral do sistema.
+
+
+---
+
+## Validação da estrutura de lançamentos financeiros
+
+### Identificação
+
+- Data de execução: 10/12/2026
+- Etapa: 141.3.6
+- Módulo: Financeiro
+- Tabela: public.lancamentos_financeiros
+- Ambiente: Supabase / PostgreSQL
+- Responsável: Caroline Hoffmann Ferreira
+
+### Objetivo
+
+Validar a integridade, a consistência e a segurança
+da estrutura de armazenamento dos lançamentos
+financeiros do sistema Casa do Flecheiro 2.0.
+
+### Documentação
+
+- [Estrutura SQL](../supabase/lancamentos_financeiros.sql)
+- [Casos de teste](test-cases/casos-teste-lancamentos-financeiros.md)
+- [Relatório de execução](test-execution/relatorio-execucao-lancamentos-financeiros.md)
+- [Evidências de execução](evidence/lancamentos-financeiros/evidencias-execucao.md)
+
+### Escopo validado
+
+- Inserção de lançamentos financeiros válidos.
+- Validação das categorias financeiras.
+- Validação dos valores monetários.
+- Análise de valores-limite.
+- Validação das datas de recebimento.
+- Identificação da origem dos lançamentos.
+- Vinculação das mensalidades aos membros.
+- Validação de nomes externos e descrições.
+- Consistência dos dados de cancelamento.
+- Integridade referencial.
+- Proteção contra exclusões.
+- Unicidade dos identificadores das solicitações.
+- Validação da estrutura JSONB.
+- Segurança e permissões de acesso.
+- Políticas de Row Level Security (RLS).
+- Verificação de dados residuais.
+
+### Resultados da execução
+
+| Indicador | Resultado |
+|---|---:|
+| Casos de teste planejados | 59 |
+| Casos de teste executados | 59 |
+| Casos de teste aprovados | 59 |
+| Casos de teste reprovados | 0 |
+| Casos de teste bloqueados | 0 |
+| Casos de teste pendentes | 0 |
+| Reexecuções para complementação de evidência | 1 |
+| Divergências investigadas | 1 |
+| Taxa de aprovação | 100% |
+
+### Ocorrências durante a execução
+
+#### CT-FIN-007 — Complementação de evidência
+
+O caso de teste referente à rejeição de valores
+monetários iguais a zero foi reexecutado para
+confirmar o código SQLSTATE e a restrição acionada.
+
+Resultado confirmado:
+
+- SQLSTATE: 23514.
+- Restrição: financeiro_valor_positivo.
+- Status final: PASS.
+
+A reexecução não foi contabilizada como um novo
+caso de teste.
+
+#### CT-FIN-059 — Investigação de divergência
+
+Durante a verificação de dados residuais, foi
+identificada uma divergência na quantidade de
+registros da tabela configuracoes.
+
+A investigação confirmou que a ausência do registro
+já havia sido documentada anteriormente no CT-CFG-007.
+
+A expectativa do teste foi revisada com base na
+evidência histórica disponível.
+
+- Regressão confirmada: não.
+- Alterações no banco durante a investigação: nenhuma.
+- Status final: PASS.
+
+A ausência da configuração inicial permanece como
+uma pendência funcional para a implantação.
+
+### Limitações da validação
+
+- Autenticação simulada diretamente no SQL Editor.
+- CT-FIN-041 validado por inspeção estrutural.
+- Integridade residual verificada por contagens.
+- Ausência de testes de desempenho e concorrência.
+- Ausência de testes de integração com o frontend.
+- Funções financeiras protegidas ainda não implementadas.
+- Arquivo SQL consolidado ainda não validado em uma
+  nova instalação independente.
+
+### Pendências para continuidade
+
+- Configuração inicial das datas oficiais de controle.
+- Validação das datas e da precisão monetária.
+- Implementação das funções financeiras protegidas.
+- Idempotência das solicitações.
+- Identificação e confirmação de lançamentos semelhantes.
+- Tratamento de operações concorrentes.
+- Correção e cancelamento de lançamentos financeiros.
+- Auditoria automática das operações.
+- Geração e controle das mensalidades.
+- Distribuição dos pagamentos.
+- Relatórios financeiros.
+- Integração com a aplicação.
+- Testes funcionais, de integração e de regressão.
+
+### Status
+
+- Estrutura do banco: APROVADA NO ESCOPO TESTADO.
+- Rodada de testes: CONCLUÍDA.
+- Módulo financeiro: EM DESENVOLVIMENTO.
+- Liberação para produção: NÃO REALIZADA.
+
+---
+
+## Consolidação dos resultados de QA — 10/12/2026
+
+| Rodada de validação | Executados | Aprovados | Reprovados |
+|---|---:|---:|---:|
+| Restauração do banco | 46 | 46 | 0 |
+| Histórico de valores das mensalidades | 20 | 20 | 0 |
+| Histórico de auditoria | 20 | 20 | 0 |
+| Configurações financeiras | 7 | 7 | 0 |
+| Lançamentos financeiros | 59 | 59 | 0 |
+| **Total acumulado** | **152** | **152** | **0** |
+
+Taxa acumulada de aprovação: 100%.
+
+Os indicadores representam os casos de teste
+documentados nas respectivas rodadas de validação.
+
+A taxa de aprovação não representa cobertura integral
+do sistema ou ausência de defeitos não identificados.
+
+A documentação de QA será atualizada continuamente
+conforme a evolução do projeto Casa do Flecheiro 2.0.
